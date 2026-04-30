@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data & Models
+checkpoints/*.pth
+*.pth
+data/
+temp_uploads/
+saved_videos/
+
+# Database
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+debug_log.txt
+*.log
+
+# Media outputs
+*.wav
+*.mp4
+*.vtt
+out.mp4
+enhanced.wav
