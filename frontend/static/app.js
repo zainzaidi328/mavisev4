@@ -420,20 +420,23 @@ async function loadSavedVideos() {
 
     empty.style.display = 'none';
     grid.style.display = 'grid';
-    grid.innerHTML = data.videos.map(v => `
+    grid.innerHTML = data.videos.map(v => {
+      let trackHtml = '';
+      if (v.has_vtt) {
+        trackHtml = `<track kind="subtitles" label="English" srclang="en" default src="/saved_videos/${v.vtt_filename}">`;
+      }
+      return `
       <div class="card">
         <div class="section-label">${v.created_at}</div>
         <h4 style="font-size:1.05rem;margin-bottom:0.8rem;">${v.original_name}</h4>
         <div class="video-container">
-          <video controls src="/saved_videos/${v.filename}"
-            ${v.has_vtt ? `><track kind="subtitles" label="English" srclang="en" default src="/saved_videos/${v.vtt_filename}">` : '>'}
-          </video>
+          <video controls preload="metadata" src="/saved_videos/${v.filename}">${trackHtml}</video>
         </div>
         <a class="btn btn-secondary btn-full btn-sm" href="/saved_videos/${v.filename}" download="history_${v.original_name}" style="margin-top:0.5rem;">
           ↓ Download
         </a>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
   } catch (e) {
     console.error('Failed to load saved videos:', e);
